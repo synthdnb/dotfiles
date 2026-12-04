@@ -101,6 +101,9 @@ link .config/fish/config.fish    "$HOME/.config/fish/config.fish"
 link .config/fish/fish_plugins   "$HOME/.config/fish/fish_plugins"
 link .config/starship.toml       "$HOME/.config/starship.toml"
 
+# Scripts -> ~/.local/bin (on PATH in fish and zsh)
+link .local/bin/rcopy            "$HOME/.local/bin/rcopy"
+
 # System packages first: on Linux mise's Ruby/Python builds and `rust` need a C toolchain.
 if [ "$OS" = Linux ]; then
   # Counterparts of the Brewfile entries that dnf carries; everything else is in
