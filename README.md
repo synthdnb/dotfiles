@@ -35,6 +35,7 @@ applies `osx.sh`. The mise and fzf/tpm/moon steps are described below.
 | `.gitconfig` `.gitignore` | git (global); `.gitconfig.macos` / `.gitconfig.linux` is linked to `~/.gitconfig.os` and included (GitHub over ssh + Homebrew gh on the Mac, gh https token on Linux) |
 | `.config/htop/htoprc` `.config/workmux/config.yaml` | app configs |
 | `.config/mise/config.toml` | mise tool versions (node/go/python/ruby) + settings |
+| `.local/bin/rcopy` | copy stdin or files to the local machine's clipboard over OSC 52 (`cmd \| rcopy`), for pbcopy from a remote shell |
 | `Brewfile` | `brew bundle` package list, macOS only (regenerate: `brew bundle dump --force`) |
 | `osx.sh` | macOS `defaults write` tweaks (skipped on Linux) |
 
