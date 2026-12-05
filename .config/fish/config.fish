@@ -107,6 +107,19 @@ function git --wraps git --description 'git with English messages'
     LANG=en_US command git $argv
 end
 
+# Antigravity CLI: pass --dangerously-skip-permissions for sessions, but pass
+# management subcommands through unchanged.
+function agy --wraps agy --description 'agy sessions with --dangerously-skip-permissions'
+    if test (count $argv) -gt 0
+        switch $argv[1]
+            case acp agent agents changelog conversations help install mcp mic-serve models plugin plugins remote-control update usage -h --help
+                command agy $argv
+                return
+        end
+    end
+    command agy --dangerously-skip-permissions $argv
+end
+
 ### Functions
 function slug --description 'random alphanumeric string of length N'
     cat /dev/urandom | LC_ALL=C tr -dc 'a-zA-Z0-9' | fold -w $argv[1] | head -n 1
