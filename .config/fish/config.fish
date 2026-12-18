@@ -75,10 +75,31 @@ alias vim nvim
 alias vi nvim
 alias wm workmux
 alias tf terraform
-alias ccb 'claude --permission-mode=bypassPermissions'
 alias cdb 'codex --dangerously-bypass-approvals-and-sandbox'
 alias xcb 'XCLAUDE_PICK=0 xclaude --permission-mode=bypassPermissions'
 alias x 'tar --zstd -xvf'
+
+# ccb: Claude Code with permissions bypassed. A new session opens with the
+# /ms:marshall-mode skill as its first prompt, after `--` so that no flag before
+# it takes it as a value. claude uses the first prompt it gets, so your own
+# prompt wins. A subcommand, a resumed session and print mode get no skill.
+function ccb --wraps claude --description 'claude with permissions bypassed, in marshall-mode'
+    set -l skill 1
+    if set -q argv[1]; and not string match -q -- '-*' $argv[1]
+        set skill 0
+    end
+    for arg in $argv
+        switch $arg
+            case -c --continue -r --resume '--resume=*' --from-pr '--from-pr=*' --teleport '--teleport=*' -p --print
+                set skill 0
+        end
+    end
+    if test $skill -eq 1
+        claude --permission-mode=bypassPermissions $argv -- /ms:marshall-mode
+    else
+        claude --permission-mode=bypassPermissions $argv
+    end
+end
 
 # git language — a function, not an alias: fish only prepends `command` when the
 # alias body starts with the alias name, so `alias git 'LANG=en_US git'` would recurse.

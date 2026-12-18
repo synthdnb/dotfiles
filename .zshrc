@@ -75,7 +75,24 @@ alias vi='nvim'
 alias wm='workmux'
 
 alias tf="terraform"
-alias ccb='claude --permission-mode=bypassPermissions'
+# ccb: Claude Code with permissions bypassed. A new session opens with the
+# /ms:marshall-mode skill as its first prompt, after `--` so that no flag before
+# it takes it as a value. claude uses the first prompt it gets, so your own
+# prompt wins. A subcommand, a resumed session and print mode get no skill.
+function ccb {
+  local arg skill=1
+  [[ $# -gt 0 && $1 != -* ]] && skill=0
+  for arg; do
+    case $arg in
+      -c|--continue|-r|--resume|--resume=*|--from-pr|--from-pr=*|--teleport|--teleport=*|-p|--print) skill=0 ;;
+    esac
+  done
+  if (( skill )); then
+    claude --permission-mode=bypassPermissions "$@" -- /ms:marshall-mode
+  else
+    claude --permission-mode=bypassPermissions "$@"
+  fi
+}
 alias cdb='codex --dangerously-bypass-approvals-and-sandbox'
 alias xcb='XCLAUDE_PICK=0 xclaude --permission-mode=bypassPermissions'
 
