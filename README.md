@@ -54,7 +54,7 @@ There is no Homebrew on Linux, so `install.sh` sources the same tools differentl
 | Source | Tools |
 |--------|-------|
 | `dnf` | tmux, zsh, htop, automake, gcc/make, wget, jq, git, libatomic (for node), `util-linux-user` (chsh), Amazon Corretto 11 (`openjdk@11` counterpart) |
-| mise (`.config/mise/config.toml`, entries with `os = ["linux"]`) | fzf, zoxide, starship, ripgrep, neovim, shellcheck, helm, kubectx, vcluster, rust, workmux, hunk — GitHub release binaries, on PATH through mise's shims |
+| mise (`.config/mise/config.toml`, entries with `os = ["linux"]`) | fzf, zoxide, starship, ripgrep, neovim, shellcheck, helm, kubectx, vcluster, rust, workmux, hunk, git-lfs — GitHub release binaries, on PATH through mise's shims |
 | GitHub release (static build, `install.sh`) | fish → `/usr/local/bin/fish`, so the login shell is a real binary rather than a mise shim |
 | upstream installers (same as macOS) | mise itself (`https://mise.run`), moon, Claude Code, Codex, tpm |
 

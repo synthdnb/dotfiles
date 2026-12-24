@@ -23,6 +23,8 @@ rust = { version = "latest", os = ["linux"] }
 "github:raine/workmux" = { version = "latest", os = ["linux"] }
 # git pager/difftool (.gitconfig: `pager = hunk pager`)
 "github:modem-dev/hunk" = { version = "latest", os = ["linux"] }
+# .gitconfig's lfs filter runs it. dnf carries an older one.
+git-lfs = { version = "latest", os = ["linux"] }
 
 [env]
 # mise points GOBIN at the ACTIVE Go version's own bin dir, so `go install`
