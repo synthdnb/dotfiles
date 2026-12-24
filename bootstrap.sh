@@ -23,7 +23,7 @@ case "$(uname -s)" in
     ;;
 esac
 
-REPO="$HOME/ws/dotfiles"
+REPO="$HOME/ps/dotfiles"
 if [ -d "$REPO/.git" ]; then
   git -C "$REPO" pull --ff-only
 else
