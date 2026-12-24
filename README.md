@@ -12,7 +12,7 @@ installs git with dnf; then clones and runs `install.sh`:
 Already have git? Clone and run:
 
 ```sh
-git clone https://github.com/synthdnb/dotfiles.git ~/ws/dotfiles && cd ~/ws/dotfiles && ./install.sh
+git clone https://github.com/synthdnb/dotfiles.git ~/ps/dotfiles && cd ~/ps/dotfiles && ./install.sh
 ```
 
 `install.sh` runs a preflight check, symlinks the configs into `$HOME` (any
