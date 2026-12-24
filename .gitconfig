@@ -15,3 +15,10 @@
 # (GitHub transport + credential helper differ: ssh key on the Mac, gh token on Linux).
 [include]
 	path = ~/.gitconfig.os
+# Written by `git lfs install`. git-lfs comes from the Brewfile on macOS and from
+# mise on Linux.
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true

@@ -13,6 +13,8 @@ brew "fzf"
 brew "gh"
 # Distributed revision control system
 brew "git"
+# Git extension for versioning large files
+brew "git-lfs"
 # Kubernetes package manager
 brew "helm"
 # Improved top (interactive process viewer)
