@@ -184,7 +184,8 @@ fi
 
 # moon — not available via Homebrew (installs to ~/.moon/bin, which .zshrc adds to PATH)
 if [ ! -x "$HOME/.moon/bin/moon" ]; then
-  curl -fsSL https://moonrepo.dev/install/moon.sh | bash || echo "moon install failed — see https://moonrepo.dev/docs/install"
+  # With its folder on PATH already, moon's installer adds no line to .bashrc and .zshrc, which link into this repo.
+  curl -fsSL https://moonrepo.dev/install/moon.sh | PATH="$HOME/.moon/bin:$PATH" bash || echo "moon install failed — see https://moonrepo.dev/docs/install"
 fi
 
 # Claude Code — self-updating native binary (replaces the old npm install); -> ~/.local/bin

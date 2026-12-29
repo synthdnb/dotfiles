@@ -16,7 +16,14 @@ case "$(uname -s)" in
     eval "$(/opt/homebrew/bin/brew shellenv)"   # ponytail: Apple Silicon path; add /usr/local for Intel if ever needed
     ;;
   Linux)
-    command -v git >/dev/null 2>&1 || sudo dnf install -y git || { sudo apt-get update && sudo apt-get install -y git; }
+    if ! command -v git >/dev/null 2>&1; then
+      if command -v dnf >/dev/null 2>&1; then
+        sudo dnf install -y git
+      else
+        sudo apt-get update
+        sudo apt-get install -y git
+      fi
+    fi
     ;;
   *)
     echo "unsupported OS: $(uname -s)"; exit 1
