@@ -37,6 +37,7 @@ applies `osx.sh`. The mise and fzf/tpm/moon steps are described below.
 | `.config/htop/htoprc` `.config/workmux/config.yaml` | app configs |
 | `.config/mise/config.toml` | mise tool versions (node/go/python/ruby) + settings |
 | `.local/bin/rcopy` | copy stdin or files to the local machine's clipboard over OSC 52 (`cmd \| rcopy`), for pbcopy from a remote shell |
+| `.local/bin/xdg-open` | WSL only: opens a URL or a file with the default application of Windows, so `gh auth login` and fish's `open` reach the Windows browser |
 | `Brewfile` | `brew bundle` package list, macOS only (regenerate: `brew bundle dump --force`) |
 | `osx.sh` | macOS `defaults write` tweaks (skipped on Linux) |
 
