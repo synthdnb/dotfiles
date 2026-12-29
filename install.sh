@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Preflight checks, symlink dotfiles into $HOME, set up mise, install packages
-# (Homebrew on macOS; dnf + mise on Amazon Linux / Fedora-family Linux), fzf,
+# (Homebrew on macOS; dnf or apt + mise on Linux), fzf,
 # fish + fisher plugins, moon, tpm, make fish the login shell, then apply macOS
 # defaults (macOS only).
 set -euo pipefail
@@ -32,13 +32,13 @@ preflight() {
       fi
       ;;
     Linux)
-      # Amazon Linux 2023 / Fedora family: system packages come from dnf, the
-      # rest (fish, fzf, starship, …) from GitHub releases via mise.
-      if ! command -v dnf >/dev/null 2>&1; then
-        echo "✗ dnf not found — only Amazon Linux / Fedora-family Linux is supported"; missing=1
+      # System packages come from dnf (Amazon Linux 2023 / Fedora family) or apt
+      # (Ubuntu, also on WSL), the rest (fish, fzf, starship, …) from GitHub releases via mise.
+      if ! command -v dnf >/dev/null 2>&1 && ! command -v apt-get >/dev/null 2>&1; then
+        echo "✗ neither dnf nor apt-get found — only Fedora-family and Debian-family Linux is supported"; missing=1
       fi
       if ! command -v sudo >/dev/null 2>&1; then
-        echo "✗ sudo not found (needed for dnf, /etc/shells, chsh)"; missing=1
+        echo "✗ sudo not found (needed for system packages, /etc/shells, chsh)"; missing=1
       fi
       ;;
     *)
@@ -105,7 +105,12 @@ link .config/starship.toml       "$HOME/.config/starship.toml"
 link .local/bin/rcopy            "$HOME/.local/bin/rcopy"
 
 # System packages first: on Linux mise's Ruby/Python builds and `rust` need a C toolchain.
-if [ "$OS" = Linux ]; then
+if [ "$OS" = Linux ] && ! command -v dnf >/dev/null 2>&1; then
+  # The same list for apt. gh is here because .gitconfig.linux runs /usr/bin/gh.
+  sudo apt-get update -qq
+  sudo env DEBIAN_FRONTEND=noninteractive apt-get install -y -qq tmux zsh htop automake build-essential \
+    wget jq git tar xz-utils unzip gh
+elif [ "$OS" = Linux ]; then
   # Counterparts of the Brewfile entries that dnf carries; everything else is in
   # .config/mise/config.toml with os = ["linux"]. util-linux-user provides chsh.
   # libatomic: mise's node binary links against it and AL2023 does not ship it by default.

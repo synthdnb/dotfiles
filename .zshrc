@@ -155,5 +155,3 @@ esac
 [[ -n "$TMUX_PANE" ]] && ~/.local/bin/claude-clear-notify 2>/dev/null
 
 export CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN=1
-
-. "$HOME/.moon/bin/env"
