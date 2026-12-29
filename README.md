@@ -1,9 +1,9 @@
 # dotfiles
 
-Personal setup for macOS and Amazon Linux 2023 (Fedora-family Linux with `dnf`).
+Personal setup for macOS, Amazon Linux 2023 (Fedora-family Linux with `dnf`) and Ubuntu with `apt`, also on WSL.
 
 **Fresh machine, one command** — on a Mac installs Homebrew (which brings git), on Linux
-installs git with dnf; then clones and runs `install.sh`:
+installs git with dnf or apt; then clones and runs `install.sh`:
 
 ```sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/synthdnb/dotfiles/main/bootstrap.sh)"
@@ -17,7 +17,7 @@ git clone https://github.com/synthdnb/dotfiles.git ~/ps/dotfiles && cd ~/ps/dotf
 
 `install.sh` runs a preflight check, symlinks the configs into `$HOME` (any
 existing real file is moved to `*.bak`), sets up mise, installs packages
-(`brew bundle` on macOS, `dnf` + mise on Linux), bootstraps fisher (fish
+(`brew bundle` on macOS, `dnf` or `apt` + mise on Linux), bootstraps fisher (fish
 plugins), registers fish in `/etc/shells` and runs `chsh` to make it the login
 shell (prompts for your password on macOS; via sudo on Linux), and on macOS
 applies `osx.sh`. The mise and fzf/tpm/moon steps are described below.
@@ -67,6 +67,12 @@ shell configs detect the OS (`$OSTYPE` in zsh, `/proc/version` in fish — no
 key-bindings fall back to `fzf --zsh` / `fzf --bash` when Homebrew's `~/.fzf.*`
 files are absent. `$HOME`-relative paths are used instead of `/Users/marshall`.
 
+### Ubuntu, also on WSL
+
+`apt` stands in for `dnf` with the same tools, except that it installs `gh` and no
+JDK. On WSL, clone into the Linux file system (`~/ps/dotfiles`), not the checkout
+that PowerShell uses under `/mnt/c`.
+
 ## Windows (PowerShell 7)
 
 `install.sh` does not run on Windows. Nothing is symlinked (that needs admin or
@@ -85,7 +91,7 @@ from the PSFzf module.
 
 ## Prerequisites — install these *before* `./install.sh`
 
-On Linux only `git`, `curl`, `dnf` and `sudo` are needed. On macOS `install.sh`
+On Linux only `git`, `curl`, `sudo` and either `dnf` or `apt` are needed. On macOS `install.sh`
 runs a preflight check and aborts unless both of these are present:
 
 ```sh

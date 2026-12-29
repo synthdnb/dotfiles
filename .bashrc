@@ -16,5 +16,3 @@ if [ -f ~/.fzf.bash ]; then
 elif [[ $- == *i* ]] && command -v fzf >/dev/null 2>&1; then
   eval "$(fzf --bash)"
 fi
-
-. "$HOME/.moon/bin/env"

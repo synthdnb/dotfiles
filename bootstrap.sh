@@ -3,7 +3,7 @@
 # Run:  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/synthdnb/dotfiles/main/bootstrap.sh)"
 # (Requires the repo to be public so the raw URL and clone work without auth.)
 # macOS: installs Homebrew (which brings the Xcode CLT and git).
-# Amazon Linux / Fedora family: installs git with dnf; install.sh does the rest with dnf + mise.
+# Linux: installs git with dnf or apt; install.sh does the rest.
 set -e
 
 case "$(uname -s)" in
@@ -16,7 +16,14 @@ case "$(uname -s)" in
     eval "$(/opt/homebrew/bin/brew shellenv)"   # ponytail: Apple Silicon path; add /usr/local for Intel if ever needed
     ;;
   Linux)
-    command -v git >/dev/null 2>&1 || sudo dnf install -y git
+    if ! command -v git >/dev/null 2>&1; then
+      if command -v dnf >/dev/null 2>&1; then
+        sudo dnf install -y git
+      else
+        sudo apt-get update
+        sudo apt-get install -y git
+      fi
+    fi
     ;;
   *)
     echo "unsupported OS: $(uname -s)"; exit 1
