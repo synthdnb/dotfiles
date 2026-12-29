@@ -126,21 +126,26 @@ if ((Get-Command fzf -ErrorAction Ignore) -and (Get-Module PSFzf -ListAvailable)
     Set-PsFzfOption -PSReadlineChordReverseHistory 'Ctrl+r' -PSReadlineChordProvider 'Ctrl+t' -PSReadlineChordSetLocation 'Alt+c'
 }
 
-# starship and zoxide init output, cached until a binary's path or mtime changes.
-# To force a rebuild: Remove-Item ~/.cache/powershell/init.ps1
+# starship and zoxide init output, cached per binary path and mtime. The key is part of
+# the file name, so a cache file is never rewritten while another shell reads it.
+# To force a rebuild: Remove-Item ~/.cache/powershell/init*.ps1
 $bins = Get-Command starship, zoxide -CommandType Application -ErrorAction Ignore
-$key = '# built from: ' + (($bins | ForEach-Object { "$($_.Source)@$((Get-Item $_.Source).LastWriteTimeUtc.Ticks)" }) -join ' ')
-$cache = "$HOME\.cache\powershell\init.ps1"
-if (-not (Test-Path $cache) -or (Get-Content $cache -TotalCount 1) -ne $key) {
+$key = ($bins | ForEach-Object { "$($_.Source)@$((Get-Item $_.Source).LastWriteTimeUtc.Ticks)" }) -join ' '
+$hash = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes($key))).Substring(0, 12)
+$cache = "$HOME\.cache\powershell\init-$hash.ps1"
+if (-not (Test-Path $cache)) {
     New-Item -ItemType Directory -Force (Split-Path $cache) | Out-Null
+    $own = "$HOME\.cache\powershell\init-$hash.$PID.ps1"
     @(
-        $key
+        "# built from: $key"
         if ($bins.Name -contains 'starship.exe') { starship init powershell --print-full-init }
         if ($bins.Name -contains 'zoxide.exe') { zoxide init powershell } # after starship: it wraps the prompt
-    ) | Set-Content $cache -Encoding utf8
-}
-. $cache
-Remove-Variable bins, key, cache, line, name, body -ErrorAction Ignore
+    ) | Set-Content $own -Encoding utf8
+    . $own
+    # Publish it; if another shell was first, drop ours.
+    try { [IO.File]::Move($own, $cache) } catch { Remove-Item $own -ErrorAction Ignore }
+} else { . $cache }
+Remove-Variable bins, key, hash, cache, own, line, name, body -ErrorAction Ignore
 
 # Activate .venv on entering its tree, deactivate on leaving. A venv activated any
 # other way is left alone (same rules as __venv_on_pwd in config.fish).
