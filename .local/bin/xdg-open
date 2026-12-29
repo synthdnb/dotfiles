@@ -1,12 +1,14 @@
 #!/bin/sh
 # xdg-open for WSL: open a URL or a file with the default application of Windows.
 # install.sh links it only on WSL. gh, fish's `open` and other tools look for this name.
+# Full paths, because config.fish takes the folders of Windows off PATH.
+windows=/mnt/c/Windows
 [ $# -eq 1 ] || { echo "usage: xdg-open <url|file>" >&2; exit 1; }
 
 target=${1#file://}
 case "$target" in
-  *://* | mailto:*) exec rundll32.exe url.dll,FileProtocolHandler "$target" ;;
+  *://* | mailto:*) exec "$windows/System32/rundll32.exe" url.dll,FileProtocolHandler "$target" ;;
 esac
 [ -e "$target" ] || { echo "xdg-open: no such file: $target" >&2; exit 2; }
 path=$(wslpath -w "$target") || exit 4
-explorer.exe "$path" || true # explorer.exe exits with 1 also when it opened the file.
+"$windows/explorer.exe" "$path" || true # explorer.exe exits with 1 also when it opened the file.
