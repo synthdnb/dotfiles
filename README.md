@@ -27,6 +27,7 @@ applies `osx.sh`. The mise and fzf/tpm/moon steps are described below.
 | File | Purpose |
 |------|---------|
 | `.config/fish/config.fish` `.config/fish/fish_plugins` | shell (fish, the login shell) + fisher plugin list |
+| `.config/powershell/profile.ps1` `.config/powershell/git-abbr.txt` | PowerShell 7 on Windows: counterpart of `config.fish` + the plugin-git abbreviations |
 | `.config/starship.toml` | Starship prompt |
 | `.zshrc` `.zprofile` `.bashrc` | shell (zsh kept as fallback / for non-interactive & agent shells) |
 | `.p10k.zsh` | Powerlevel10k prompt (zsh fallback only) |
@@ -65,6 +66,22 @@ shell configs detect the OS (`$OSTYPE` in zsh, `/proc/version` in fish — no
 `ls --color`, `PNPM_HOME`, the macOS-only `hotspot_*` functions. fzf's zsh/bash
 key-bindings fall back to `fzf --zsh` / `fzf --bash` when Homebrew's `~/.fzf.*`
 files are absent. `$HOME`-relative paths are used instead of `/Users/marshall`.
+
+## Windows (PowerShell 7)
+
+`install.sh` does not run on Windows. Nothing is symlinked (that needs admin or
+Developer Mode); small stubs in the home directory load the files from `~/ps/dotfiles`:
+
+| Stub | Content |
+|------|---------|
+| `$PROFILE` | `. "$HOME\ps\dotfiles\.config\powershell\profile.ps1"` |
+| `~/.gitconfig` | `[include] path = ~/ps/dotfiles/.gitconfig` first, then `core.excludesFile` and local overrides |
+| `%LOCALAPPDATA%\nvim\init.lua` | `dofile(vim.fn.expand("~/ps/dotfiles/.config/nvim/init.lua"))` |
+
+Set the user variable `MISE_GLOBAL_CONFIG_FILE` to the repo's `.config\mise\config.toml`
+and run `mise install`. The other CLIs (gh, fzf, zoxide, starship, jq, helm, kubectx,
+shellcheck, mise, `Google.AntigravityCLI`) come from winget, and fzf's key bindings
+from the PSFzf module.
 
 ## Prerequisites — install these *before* `./install.sh`
 
