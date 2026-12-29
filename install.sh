@@ -103,6 +103,10 @@ link .config/starship.toml       "$HOME/.config/starship.toml"
 
 # Scripts -> ~/.local/bin (on PATH in fish and zsh)
 link .local/bin/rcopy            "$HOME/.local/bin/rcopy"
+# WSL has no browser of its own: xdg-open hands URLs and files to Windows.
+if grep -qi microsoft /proc/version 2>/dev/null; then
+  link .local/bin/xdg-open       "$HOME/.local/bin/xdg-open"
+fi
 
 # System packages first: on Linux mise's Ruby/Python builds and `rust` need a C toolchain.
 if [ "$OS" = Linux ] && ! command -v dnf >/dev/null 2>&1; then
