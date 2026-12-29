@@ -33,6 +33,11 @@ end
 set -gx CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN 1
 
 ### PATH (replaces the zsh path=(...), krew, Nebius path.zsh.inc, and pnpm blocks)
+# WSL adds the PATH of Windows, 79 folders behind a slow file bridge: Tab completion
+# of a command took 3.6 s with them and 28 ms without. Use full paths for .exe files.
+if test -e /proc/sys/fs/binfmt_misc/WSLInterop
+    set -gx PATH (string match -rv '^/mnt/[a-z]/' -- $PATH)
+end
 # fish_add_path silently skips directories that do not exist (verified on fish 4.9.3).
 fish_add_path -g ~/.bin ~/.local/bin ~/go/bin ~/.moon/bin ~/.krew/bin ~/.nebius/bin $PNPM_HOME
 # mise runs in shims mode in every shell. A shim resolves the tool version for the
